@@ -17,6 +17,21 @@ from .leleaf import (
     setup_threshold,
     sign_deterministic,
 )
+from .anchor import (
+    NistAnchorSigner,
+    TAG_ANCHOR_CHAINED,
+    TAG_ANCHOR_H,
+    TAG_ANCHOR_SHADOW,
+    anchor_h,
+    anchor_nonce,
+    combine_anchor_point,
+    extract_nist_anchored,
+    extract_shadow,
+    setup_anchor,
+    shadow_nonce,
+    shadow_public,
+    sign_shadow_deterministic,
+)
 
 __all__ = [
     "CURVES",
@@ -38,6 +53,9 @@ __all__ = [
     "TAG_D",
     "TAG_K",
     "TAG_R",
+    "TAG_ANCHOR_CHAINED",
+    "TAG_ANCHOR_H",
+    "TAG_ANCHOR_SHADOW",
     "combine_point",
     "combine_scalar",
     "extract_chained",
@@ -47,4 +65,14 @@ __all__ = [
     "lagrange_coefficients",
     "setup_threshold",
     "sign_deterministic",
+    "NistAnchorSigner",
+    "anchor_h",
+    "anchor_nonce",
+    "combine_anchor_point",
+    "extract_nist_anchored",
+    "extract_shadow",
+    "setup_anchor",
+    "shadow_nonce",
+    "shadow_public",
+    "sign_shadow_deterministic",
 ]

@@ -5,3 +5,4 @@ test:
 
 vectors:
 	python3 scripts/gen_vectors.py
+	python3 scripts/gen_anchor_vectors.py

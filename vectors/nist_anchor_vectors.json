@@ -1,0 +1,335 @@
+{
+  "anchor_curve": {
+    "base_point": "5866666666666666666666666666666666666666666666666666666666666666",
+    "id": "Ed25519",
+    "order": "1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed"
+  },
+  "curves": {
+    "P-256": {
+      "anchor": {
+        "U": "8a7de434d432a5d8ce883c47781c8a749ed9f491ba57ba5c2292273d43cef445",
+        "agencies": 3,
+        "commitments": [
+          "c9b98e2734541e396c51d23de5c99beb8aa833bc38f78ed58e45e09c0b762eb2",
+          "fc401375bc4238b678de4627c8e6f92c32c765e4c42818e478e2e6fb130c2d75",
+          "55ec8b3f708178f9d323e61d7f983272d4b84a97e198e58ab67757b8854b3c04"
+        ],
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "shares": [
+          "00d4dbf02218ebf37dd6ea75210ff25e93ec2b517ddb8357e4d8cab450ae9423",
+          "0dce88bd55c6f1800f98fee9cad3abe2766e82271a22e4acc52b344f00d39d71",
+          "0ac8358a8974f70ca15b135e749765664411df1e1372a92b4d6b3acf5402d2d2"
+        ],
+        "threshold": 2
+      },
+      "chained": {
+        "extract_pairs": [
+          [
+            0,
+            1,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "first_nonce": "7e6bdcda121e407c925c020eda812828ea92c6ff64db9e172cac8218d295e503",
+        "recovered_d": "bc72323c49a67c84582da45ffb117db64925c3cd1ed22930ab053a19c78b186a",
+        "signatures": [
+          {
+            "message": "m0",
+            "r": "d9b3960e8f66f372aae0dadac9d4e19d4b7c7510e603981ff585de85eb2d51ec",
+            "s": "1142b85408ec2b297c0207c36c826494f7425eb02fe9a228aacced0c913b65ed"
+          },
+          {
+            "message": "m1",
+            "r": "606721983c93c0a44659aa4600944e63042c31a33865ff62f46bb6265655649e",
+            "s": "c213d0d7e543dba901037d23746eb4a316981ed48a3417e92f34022bfa723cb9"
+          },
+          {
+            "message": "m0",
+            "r": "695f2640cbf0a0d148de8f60e19a8c8da92562aa199f7ee21ccb0f964912225e",
+            "s": "66b89f799b511e81f85ac59a6581b8b557e70eb49b35cbc9a37959da8c70af01"
+          }
+        ]
+      },
+      "messages": {
+        "m0": "45432d4c454146204e4953542d616e63686f72207631207c20502d323536207c206d6573736167652030",
+        "m1": "45432d4c454146204e4953542d616e63686f72207631207c20502d323536207c206d6573736167652031"
+      },
+      "shadow": {
+        "RQ": "4896374a3a022a72740cee27e47e74c9add2b374ed6472d45545b2ff431a44da",
+        "extract_ids": [
+          1,
+          2
+        ],
+        "recovered_d": "bc72323c49a67c84582da45ffb117db64925c3cd1ed22930ab053a19c78b186a",
+        "signature": {
+          "r": "3ba315e235ffd4aa542f401151138d71478b7f6ea467c76e2f3a37f7256dd066",
+          "s": "f46654c7255ef8aec0cb4a35a7249f0a7dff5d010a66d2705d75c41dac37dc26"
+        }
+      },
+      "victim": {
+        "Q": "03c52d60b611e51b10e6b5e3fea490c48454bc6cc099b0a9496f957ac75ba8adb7",
+        "d": "bc72323c49a67c84582da45ffb117db64925c3cd1ed22930ab053a19c78b186a"
+      }
+    },
+    "P-384": {
+      "anchor": {
+        "U": "ffba0de567a95087edc8eca2dd60ab2f00b77dc6e0b0b4c9dbe107598cc96867",
+        "agencies": 3,
+        "commitments": [
+          "11a3d422788745781f29a023002e2153fb10ce4a28e323f42b099ad846ac94d4",
+          "341210c5a0fd3916ffc79f96f2bc28ab21a357d744e0f5a2ef7a4357ba07c9ce",
+          "b290e76f1a999f3649de37987ae18603bbf822654df55f107b890103a57c96a4"
+        ],
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "shares": [
+          "0b7677722bccdcc55afa7b50f1baf6dfc04e31bbe97f621ca46e988d5fdac46f",
+          "0a4c734eadf661617e5b9a525d0cd3a99b00864411b09c761be4cae5fbeadccb",
+          "09226f2b301fe5fda1bcb953c85eb07375b2dacc39e1d6cf935afd3e97faf527"
+        ],
+        "threshold": 2
+      },
+      "chained": {
+        "extract_pairs": [
+          [
+            0,
+            1,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "first_nonce": "b490f7650ff6742b3fd6e70c722a3c5c05742f5f97be911b90c61fedfddabd8b276bf19c363513b7ee673ed804769de2",
+        "recovered_d": "8c8f08a53865ae17f331e58739d153d083472628e892fffd8e9f29eee7249797339baf733b4f60cefaa354023b755dd1",
+        "signatures": [
+          {
+            "message": "m0",
+            "r": "4a37a3e293c4f4d69301cb35fcc070a2a77479b16986fe23740e701bfdf329a6e5453524efa5b9f4b93e93f7137d05a7",
+            "s": "324be6ffc2188341adf8661387e4557a2159022f4647683220246bf4a5ba35d3aad1e5e27dbf23a6fc7f59dacc549824"
+          },
+          {
+            "message": "m1",
+            "r": "47fa6556c70f6c622a6a1e7327367ece914383caef17d7c1065ada0daf619b370e68b24838458b9e20bd16bf5267f914",
+            "s": "707ee8b08689b3d68e5da3d4e3e7391ce6a6b12a9cf4d9ee2c9b32cad4f6ae156fbf45d2b3868a0ac2d20a509a258f55"
+          },
+          {
+            "message": "m0",
+            "r": "7b7487c4c714e0bf48502b67ced82a5d00e72e2590c5ef68c2d74a420c2e6acffa3403de8fa4ce955d88cc0ad45cbf84",
+            "s": "10ec90c41b985b9910183fe2117ca9b27e8adee3c5c342b1666cc196191b88c5f820021bc70df24d29d26c40f7323634"
+          }
+        ]
+      },
+      "messages": {
+        "m0": "45432d4c454146204e4953542d616e63686f72207631207c20502d333834207c206d6573736167652030",
+        "m1": "45432d4c454146204e4953542d616e63686f72207631207c20502d333834207c206d6573736167652031"
+      },
+      "shadow": {
+        "RQ": "d6790852c45f4ab2a5dac194060cff94e94b01d9f10ccd09ec9196ff40e43bfa",
+        "extract_ids": [
+          1,
+          2
+        ],
+        "recovered_d": "8c8f08a53865ae17f331e58739d153d083472628e892fffd8e9f29eee7249797339baf733b4f60cefaa354023b755dd1",
+        "signature": {
+          "r": "5000a50d6d1de71c1c7a87129c714d69f7031d50d6b051986bc1662ec23790fab9eeccfb77523d37c9f334a755078df9",
+          "s": "00a4bc5bb3102fc6a55e73fe882f96e05a29fb5e9059e9d5a4e5dcb8a82c6c33ba525a01887a876926a8353986810bb9"
+        }
+      },
+      "victim": {
+        "Q": "02081b1d5bb6fb613ca5c7b3fc0b3497a6bf78ec641391f4aae0c2106ca38cc8586a89dc1d60c8096e2b66cd4f59b6d889",
+        "d": "8c8f08a53865ae17f331e58739d153d083472628e892fffd8e9f29eee7249797339baf733b4f60cefaa354023b755dd1"
+      }
+    },
+    "P-521": {
+      "anchor": {
+        "U": "a5af659d59a607efafaadfbecb3d2a6128af1e00d92574cf2918f41bea0f7d2e",
+        "agencies": 3,
+        "commitments": [
+          "659835bcaeecc68e37e0f6d26a7afd2352b7a90e7b964cb88e7a16c2fd6c2171",
+          "f6e6103abd9736fcef4641820a45b8db0b97f5c6cf1d90b88ebcfbcbfb13cfef",
+          "2c33533ed2fa7ad2c03b4dcc4fcf87fd5b663a7e962b184b44584cfd66fcd3f8"
+        ],
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "shares": [
+          "00fb780b9d948f24ed77f4d948dd8de9607de680169b5e776f6fb6a66037f7ab",
+          "013b6e203dda4f62a7b3a503b119d6292908e151745323c6da7e1f287cce650b",
+          "017b6434de200fa061ef552e19561e68f193dc22d20ae916458c87aa9964d26b"
+        ],
+        "threshold": 2
+      },
+      "chained": {
+        "extract_pairs": [
+          [
+            0,
+            1,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "first_nonce": "01fb95546c5e286384547f1a921a24e22f98cce5e8909f3de20e47bd2489f62f852b21c310842f492f1ef0a08f0ad5062e09086c7d4dea3b6f6a58243b5107d1fb55",
+        "recovered_d": "016895589ed1991cf6b3e92f6797d0ed1c76d70e21fd770c150c896cf8045646ea9dd8f3968e0e6f15982cabaa829b80659bccde3aeb0171d9f9c87829c5b3f104e0",
+        "signatures": [
+          {
+            "message": "m0",
+            "r": "0142c4426f748b4a09ce5124949af4ef76fb2502230583d1a252583c27d34f5767ecd36a3c300ccb9e2053483e1b21e69f59b1cf7fa373daeab58095f11d01095377",
+            "s": "0000329b69ce905de9ab7cd06b2025e855f31b548c199815109b123e116c68a2390a65d22a5012fbf0d995460218ee1fee0e154848c025b7ba26629439962b024e92"
+          },
+          {
+            "message": "m1",
+            "r": "00c38193f7e50c0831e13f6114b58fd4ab492ab1104f328b6cc95af80dced2e27929510c68ae6c4437483a1dca16a27ee724385434242286ac1a18489183aca6b63b",
+            "s": "01d3d27d29f0ae6800e0ae514133618e965e232c7c18e2715c65a6ad39c25e5e10c3b11be94291fb11756fe3255af22cb7bea3fcde75123a59777bb57c77bb1e03c9"
+          },
+          {
+            "message": "m0",
+            "r": "01476f9ec119bdfd6bcbb2337e90000d917aa06a26c22cfdec75dfedf1eac08477600d92244b55d820ba3705fdd4bc859a5644d9a2f8621ef5546c1f7e2b7a32c4ec",
+            "s": "0014829ec9355d2af29a6bba3aa09bc7f7909ea05f00ed600f17328d6c7434558a58ea209d604c7601f54017d8470cc99c58f7358b9b3e672d0692929947d52115d2"
+          }
+        ]
+      },
+      "messages": {
+        "m0": "45432d4c454146204e4953542d616e63686f72207631207c20502d353231207c206d6573736167652030",
+        "m1": "45432d4c454146204e4953542d616e63686f72207631207c20502d353231207c206d6573736167652031"
+      },
+      "shadow": {
+        "RQ": "9b85464aceb8128ed8552593e3dbcd99375c11d10e722ec540d26ffede34bf4b",
+        "extract_ids": [
+          1,
+          2
+        ],
+        "recovered_d": "016895589ed1991cf6b3e92f6797d0ed1c76d70e21fd770c150c896cf8045646ea9dd8f3968e0e6f15982cabaa829b80659bccde3aeb0171d9f9c87829c5b3f104e0",
+        "signature": {
+          "r": "0075cb76ccac350e8fb85804a9ecdc09ec05eecd0d5b0bdb66469e98cb76dc525ebedfb3511de85dc1f2b79a80e4ffa7425ed35739680f4ec7dcd5c146cbb1d80a57",
+          "s": "012f05cd8c48542fb5132cff279d6fcdbec09f95a59ff462b87103f4e3c26928a7aca14b329118127fc71f1d912fe156b210a19c9528a77ef084227d72e29d502f12"
+        }
+      },
+      "victim": {
+        "Q": "030113380bdff6deb35ca55a7e9245eb8503b2de35c9ceb88898bcb9520fdd853f2a6b35288b47d0d424406ed24cc501b3e42876af15df90357290351887024ea3503d",
+        "d": "016895589ed1991cf6b3e92f6797d0ed1c76d70e21fd770c150c896cf8045646ea9dd8f3968e0e6f15982cabaa829b80659bccde3aeb0171d9f9c87829c5b3f104e0"
+      }
+    },
+    "secp256k1": {
+      "anchor": {
+        "U": "9cbe5240144029b0ccee729f92984c8170cc86b0ad3c393a6139d6789f397e54",
+        "agencies": 3,
+        "commitments": [
+          "def707eab67e768f975c5e6b34191460b92dd40da56bbd44bb9843b5cba5354e",
+          "1702d03a0ec5867650200d37f9876bee682c2db2ef6ceef490876b6285d44c7b",
+          "6c735e71ef8b62cba32ab84b2e129e2634128072387c512b3ee6d36a02f7a664"
+        ],
+        "ids": [
+          1,
+          2,
+          3
+        ],
+        "shares": [
+          "01376292764794984ec9f19698d8d2abc28310884e94783321dcc18e785d7d7c",
+          "060ed58c81302f46c9802d041b6e6d83a9653304924377c6824ffd3e7f25165a",
+          "0ae648868c18c9f5443668719e04085b90475580d5f27759e2c338ee85ecaf38"
+        ],
+        "threshold": 2
+      },
+      "chained": {
+        "extract_pairs": [
+          [
+            0,
+            1,
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "first_nonce": "2fc9ff108a69d9b634d080303b3e5e86ff21c8d874ebfd3ba163476a0b04dc7a",
+        "recovered_d": "be8e370afef1f1b723f2c4f8d058816f002efb3152fc5b09e38c6285c7b282cf",
+        "signatures": [
+          {
+            "message": "m0",
+            "r": "0ebf7f0f99762c64a28bcc8009b57ca1f55f2ee572bd2a088d1d509dfc73e9f9",
+            "s": "fdff2538e753e711cfd2db0e93ec21f09bb62e45e73c24776469fe6d51937586"
+          },
+          {
+            "message": "m1",
+            "r": "88a40b69627c8f91a028938bb0b5cc965d47b0157f268eec9134e818c98bc392",
+            "s": "5dd98582f8fc14676daacd7cbe099ee50ce1e3c77694cab56fd4812ed0ac932f"
+          },
+          {
+            "message": "m0",
+            "r": "356eac06c38c21445df388fdeb72f3852bf038644cba0b40787b6d150b53748a",
+            "s": "ca3b62375c9fe8cc30cb10b628f3b34d4d51b410a0060ee2b0c58cce80e4e5cb"
+          }
+        ]
+      },
+      "messages": {
+        "m0": "45432d4c454146204e4953542d616e63686f72207631207c20736563703235366b31207c206d6573736167652030",
+        "m1": "45432d4c454146204e4953542d616e63686f72207631207c20736563703235366b31207c206d6573736167652031"
+      },
+      "shadow": {
+        "RQ": "c787bc02ad39276beff12bed28ff342efceff12a5329054c88a69a48012c0666",
+        "extract_ids": [
+          1,
+          2
+        ],
+        "recovered_d": "be8e370afef1f1b723f2c4f8d058816f002efb3152fc5b09e38c6285c7b282cf",
+        "signature": {
+          "r": "733e428898b4e1af2cce11b8f2c72fd664fad38b485f9822f583aee78a1992ae",
+          "s": "1335a4dfa110147e506cf2e06833d9cdd25b5eef8182a557c9c8b38c8f6f16b5"
+        }
+      },
+      "victim": {
+        "Q": "03a758de0c2dea90a96c07874adf5df2b11f19162768083c8de8eb92b7fd33d91a",
+        "d": "be8e370afef1f1b723f2c4f8d058816f002efb3152fc5b09e38c6285c7b282cf"
+      }
+    }
+  },
+  "generated_by": "scripts/gen_anchor_vectors.py",
+  "spec": "EC-LEAF NIST-anchor v1"
+}

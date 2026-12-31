@@ -6,6 +6,7 @@ required_checks:
   - python3 -m unittest discover -s tests -v
 protected_scopes:
   - path:vectors/vectors.json
+  - path:vectors/nist_anchor_vectors.json
 merge_policy:
   default: pull_request
   human_approval_for:

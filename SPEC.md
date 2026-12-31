@@ -4,7 +4,7 @@
 **Status:** Reference specification; not a standards document.  
 **Reference implementation:** [`ec_leleaf/`](ec_leleaf/)  
 **Test vectors:** [`vectors/vectors.json`](vectors/vectors.json)  
-**Cross-curve companion:** [`NIST-ANCHOR.md`](NIST-ANCHOR.md) — Ed25519/Curve25519 NOBUS-anchored variants.
+**Cross-curve companions:** [`NIST-ANCHOR.md`](NIST-ANCHOR.md) — Ed25519/Curve25519 NOBUS-anchored variants; [`STANDARDS.md`](STANDARDS.md) — NIST vs SEC 2 vs Ed25519 separation and comparison.
 
 ## Abstract
 

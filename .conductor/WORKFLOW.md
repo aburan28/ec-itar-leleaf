@@ -7,6 +7,7 @@ required_checks:
 protected_scopes:
   - path:vectors/vectors.json
   - path:vectors/nist_anchor_vectors.json
+  - path:vectors/weierstrass_anchor_vectors.json
 merge_policy:
   default: pull_request
   human_approval_for:

@@ -15,6 +15,21 @@ The cross-curve follow-up, **[NIST-Anchored Cross-Curve Escrow](NIST-ANCHOR.md)*
 
 The anchor scalar `k` is threshold-shared over the Ed25519 group order `L`; any `t` agencies compute `S=[k]R` by interpolation in the exponent. See [`NIST-ANCHOR.md`](NIST-ANCHOR.md) for the algorithms, security analysis, and the “what was the trapdoor?” discussion.
 
+### Standards separation
+
+**NIST P-curves, SEC 2, and Ed25519 are different standards families.** Ed25519 is FIPS 186-5 approved for EdDSA, but it is not a NIST P-curve and not SEC 2. [`STANDARDS.md`](STANDARDS.md) separates them and compares every variant.
+
+| Variant | Signing curve | Anchor curve | Standards | Pure NIST P-curves? | Recovery |
+|---|---|---|---|---|---|
+| EC-LEAF D/R | P-256 | P-256 | NIST only | Yes (same curve) | 1 / 2 sigs |
+| **NACE-W** | **P-256** | **P-384** | **NIST only** | **Yes (cross-curve)** | 2 consecutive |
+| NACE-Ed | P-256 | Ed25519 | NIST + FIPS-approved non-NIST anchor | No | 2 consecutive |
+| NACE-Ed shadow | P-256 | Ed25519 | NIST + FIPS-approved non-NIST anchor | No | 1 sig + 32-byte shadow point |
+| EC-LEAF D/R | `secp256k1` | `secp256k1` | SEC 2 only | No | 1 / 2 sigs |
+| NACE-W | P-256 | `secp256k1` | NIST + SEC 2 | No | 2 consecutive |
+
+The strict NIST-P-curves-only cross-curve instance is **P-256 signing with a P-384 anchor** (`ec_leleaf/anchor_weierstrass.py`). Ed25519 is the Curve25519-NOBUS variant, best matched with P-256/`secp256k1`; do not put a 128-bit Ed25519 anchor under a P-384/P-521 signer.
+
 ## Schemes
 
 | Scheme | Signatures needed | State | Reference distribution |
@@ -68,12 +83,15 @@ assert verify(curve, Q, b"message", sig)
 
 - [`SPEC.md`](SPEC.md) — same-curve EC-LEAF specification, algorithms, security analysis, prior-art notes.
 - [`NIST-ANCHOR.md`](NIST-ANCHOR.md) — Ed25519/Curve25519 NOBUS-anchored cross-curve follow-up.
+- [`STANDARDS.md`](STANDARDS.md) — NIST vs SEC 2 vs Ed25519 separation, variant matrix, pure-NIST P-256→P-384 comparison.
 - [`ec_leleaf/`](ec_leleaf/) — reference implementation (not constant-time; research code).
-  - `ec_leleaf/anchor.py`, `ec_leleaf/ed25519.py` — NIST-anchored schemes and Ed25519 group arithmetic.
+  - `ec_leleaf/anchor.py`, `ec_leleaf/ed25519.py` — Ed25519-anchored schemes and Ed25519 group arithmetic.
+  - `ec_leleaf/anchor_weierstrass.py` — pure-NIST/mixed short-Weierstrass anchors (P-256→P-384, etc.).
 - [`vectors/vectors.json`](vectors/vectors.json) — EC-LEAF vectors for secp256k1, P-256, P-384, P-521.
-- [`vectors/nist_anchor_vectors.json`](vectors/nist_anchor_vectors.json) — NIST-anchored vectors.
+- [`vectors/nist_anchor_vectors.json`](vectors/nist_anchor_vectors.json) — Ed25519-anchored vectors.
+- [`vectors/weierstrass_anchor_vectors.json`](vectors/weierstrass_anchor_vectors.json) — P-256→P-384, P-384→P-521, and NIST/SEC 2 mixed pairs.
 - [`tests/`](tests/) — vector, threshold, recovery, anchor, and branch tests.
-- [`scripts/gen_vectors.py`](scripts/gen_vectors.py), [`scripts/gen_anchor_vectors.py`](scripts/gen_anchor_vectors.py) — regenerate vectors.
+- [`scripts/gen_vectors.py`](scripts/gen_vectors.py), [`scripts/gen_anchor_vectors.py`](scripts/gen_anchor_vectors.py), [`scripts/gen_weierstrass_anchor_vectors.py`](scripts/gen_weierstrass_anchor_vectors.py) — regenerate vectors.
 
 ## Scope note
 

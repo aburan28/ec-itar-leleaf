@@ -1,10 +1,13 @@
 # NIST-Anchored Cross-Curve Escrow SETUP
 
 **Companion to:** [`SPEC.md`](SPEC.md)  
-**Anchor:** Ed25519 (the Edwards form of Curve25519, approved in FIPS 186-5)  
-**NIST signing curves:** P-256, P-384, P-521 (plus `secp256k1` for compatibility)  
+**Anchor:** Ed25519 (the Edwards form of Curve25519, approved for EdDSA in FIPS 186-5, but **not a NIST P-curve**)  
+**NIST P-curve signing:** P-256, P-384, P-521 (plus SEC 2 `secp256k1` for compatibility)  
 **Reference code:** [`ec_leleaf/anchor.py`](ec_leleaf/anchor.py), [`ec_leleaf/ed25519.py`](ec_leleaf/ed25519.py)  
-**Vectors:** [`vectors/nist_anchor_vectors.json`](vectors/nist_anchor_vectors.json)
+**Vectors:** [`vectors/nist_anchor_vectors.json`](vectors/nist_anchor_vectors.json)  
+**Standards separation and comparison:** [`STANDARDS.md`](STANDARDS.md)
+
+> **Standards note.** Ed25519 is FIPS 186-5 approved but is not NIST-defined and is not SEC 2. For a strict NIST-P-curves-only cross-curve instance, use P-256 signing with a P-384 anchor, implemented in [`ec_leleaf/anchor_weierstrass.py`](ec_leleaf/anchor_weierstrass.py) and documented in [`STANDARDS.md`](STANDARDS.md). The Ed25519-anchor scheme below is the Curve25519-NOBUS variant.
 
 ## Abstract
 
@@ -51,14 +54,14 @@ EC-LEAF-NIST uses the second trapdoor. It does not require the historical `S★`
 
 ### 2.2 NIST posture
 
-The scheme is built only from NIST-available primitives:
+The scheme separates two standards statuses that are easy to blur:
 
-- ECDSA on P-256/P-384/P-521 and SHA-256/SHA-384/SHA-512: FIPS 186-5, SP 800-186, FIPS 180-4.
-- Ed25519 group and base point: FIPS 186-5.
-- SHAKE256: FIPS 202.
-- Shamir sharing: standard secret-sharing construction, not a primitive approval.
+- **Signing layer:** ECDSA on P-256/P-384/P-521 and SHA-256/SHA-384/SHA-512 — FIPS 186-5, SP 800-186, FIPS 180-4. These are NIST-defined P-curves.
+- **Anchor layer:** Ed25519 group and base point — approved for EdDSA in FIPS 186-5, but **not a NIST P-curve and not SEC 2**. It is the Edwards form of Curve25519.
+- **KDF:** SHAKE256 — FIPS 202.
+- **Sharing:** Shamir sharing over the anchor order; a standard construction, not a primitive approval.
 
-The escrow composition itself is not a NIST standard, and the Ed25519 anchor is used as an offline escrow group rather than as an Ed25519 signature. The claim is that **the NIST signature is standard and the exposed signature object passes standard verification**, not that the whole SETUP is a FIPS mode of operation. `secp256k1` is supported for compatibility with the first EC-LEAF document, not as a NIST curve.
+The escrow composition itself is not a NIST standard, and the Ed25519 anchor is used as an offline escrow group rather than as an Ed25519 signature. The claim is that **the exposed NIST signature is standard and the anchor group is FIPS 186-5 approved**, not that the whole SETUP is a FIPS mode of operation and not that Ed25519 is a NIST P-curve. `secp256k1` is SEC 2, included for compatibility with the first EC-LEAF document, not as a NIST curve. For the strict NIST-P-curve-only variant see P-256 → P-384 in [`STANDARDS.md`](STANDARDS.md).
 
 ---
 

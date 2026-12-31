@@ -3,7 +3,8 @@
 **Version:** 1.0  
 **Status:** Reference specification; not a standards document.  
 **Reference implementation:** [`ec_leleaf/`](ec_leleaf/)  
-**Test vectors:** [`vectors/vectors.json`](vectors/vectors.json)
+**Test vectors:** [`vectors/vectors.json`](vectors/vectors.json)  
+**Cross-curve companion:** [`NIST-ANCHOR.md`](NIST-ANCHOR.md) — Ed25519/Curve25519 NOBUS-anchored variants.
 
 ## Abstract
 

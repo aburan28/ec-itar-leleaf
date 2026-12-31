@@ -1,0 +1,7 @@
+.PHONY: test vectors
+
+test:
+	python3 -m unittest discover -s tests -v
+
+vectors:
+	python3 scripts/gen_vectors.py

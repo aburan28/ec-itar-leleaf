@@ -1,0 +1,49 @@
+router:
+  rules:
+    - id: security-floor
+      when: task.security_sensitive || task.cryptography_sensitive
+      require_tier: T4
+      require_independent_review: true
+      human_merge_approval: true
+
+    - id: migration-serialization
+      when: task.schema_or_migration
+      require_scope: "migration:*"
+      max_parallel_writers: 1
+
+    - id: retry-escalation
+      when: attempt.failures >= 2
+      escalate_one_tier: true
+
+  features:
+    security_sensitive_paths: ["dir:internal/auth"]
+    schema_or_migration_paths: ["dir:migrations"]
+    infra_paths: ["dir:.github/workflows"]
+
+conflict:
+  duplicate_exact: block_duplicate
+  duplicate_similar_threshold: 0.50
+  write_write: block_conflict
+  read_write: allow_with_warning
+  protected_any: block_conflict
+  enforcement_level: cooperative
+
+budget:
+  defaults:
+    max_attempts: 4
+  project:
+    monthly_usd: 0        # 0 disables budget enforcement
+    downshift_at: 0.75
+    pause_at: 0.95
+  member:
+    monthly_tokens: 0     # per-member 30-day token allowance; share with 'conductor budget share'
+
+concurrency:
+  max_concurrent_attempts: 4
+  max_per_principal: 2
+  max_protected_writers: 1
+  # Admission queue: past these caps, new sessions and attempts wait for a slot rather than
+  # failing. 0 means unlimited. See "conductor queue" and "conductor swarm".
+  max_active_sessions: 0
+  max_sessions_per_principal: 0
+  queue_ticket_ttl_seconds: 90

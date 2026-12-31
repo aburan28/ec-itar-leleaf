@@ -32,6 +32,16 @@ from .anchor import (
     shadow_public,
     sign_shadow_deterministic,
 )
+from .anchor_weierstrass import (
+    TAG_W_CHAINED,
+    TAG_W_H,
+    WeierstrassAnchorSigner,
+    combine_weierstrass_anchor_point,
+    extract_weierstrass_anchored,
+    setup_weierstrass_anchor,
+    weierstrass_anchor_h,
+    weierstrass_anchor_nonce,
+)
 
 __all__ = [
     "CURVES",
@@ -75,4 +85,12 @@ __all__ = [
     "shadow_nonce",
     "shadow_public",
     "sign_shadow_deterministic",
+    "TAG_W_CHAINED",
+    "TAG_W_H",
+    "WeierstrassAnchorSigner",
+    "combine_weierstrass_anchor_point",
+    "extract_weierstrass_anchored",
+    "setup_weierstrass_anchor",
+    "weierstrass_anchor_h",
+    "weierstrass_anchor_nonce",
 ]
